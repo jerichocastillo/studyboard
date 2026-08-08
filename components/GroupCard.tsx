@@ -7,7 +7,7 @@ type GroupCardProps = {
 
 export default function GroupCard({ group }: GroupCardProps) {
     return (
-        <Link href={`/${group.id}`}>
+        <Link href={`/groups/${group.id}`}>
             <div className="rounded-lg border border-gray-200 p-4 shadow-sm hover:shadow-md transition cursor-pointer">
                 <h2 className="text-lg font-semibold">{group.name}</h2>
                 <p className="text-sm text-gray-600">{group.subject}</p>

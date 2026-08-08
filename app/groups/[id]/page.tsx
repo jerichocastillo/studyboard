@@ -1,9 +1,14 @@
 import { getGroupById } from "@/lib/data";
-import TaskItem from "@/app/components/TaskItem";
+import TaskItem from "@/components/TaskItem";
+import { notFound } from "next/navigation";
 
 export default async function GroupPage({params,}: {params: Promise<{ id: string }>;}) {
   const { id } = await params;
   const group = getGroupById(id);
+
+  if (!group) {
+        notFound();
+    }
 
   function getTasks() {
     return group?.tasks ?? [];
